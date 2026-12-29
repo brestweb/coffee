@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Nebula Admin">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="theme-color" content="#0A0709">
+    <meta name="robots" content="noindex">
+    <title>NEBULA BREW — управление меню</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        main {
+            max-width: 560px;
+            margin: auto;
+            padding: calc(20px + env(safe-area-inset-top)) 12px 110px
+        }
+
+        h1 {
+            font-size: 22px;
+            margin-bottom: 16px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            font: 16px Manrope, sans-serif;
+            color: inherit;
+            background: #171014;
+            border: 1px solid #ffffff2b;
+            border-radius: 12px;
+            padding: 11px;
+            margin: 4px 0 10px
+        }
+
+        details {
+            margin-bottom: 8px;
+            padding: 0 14px
+        }
+
+        summary {
+            min-height: 52px;
+            display: flex;
+            align-items: center;
+            cursor: pointer
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 48px
+        }
+
+        .check input {
+            width: 28px;
+            height: 28px;
+            margin: 0;
+            accent-color: #c59bff
+        }
+
+        #bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+            background: #0A0709;
+            text-align: center
+        }
+
+        #bar .btn {
+            width: 100%;
+            max-width: 536px
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Меню NEBULA BREW</h1>
+        <form id="login">
+            <label>Пароль<input id="password" type="password" autocomplete="current-password" required></label>
+            <button class="btn">Войти</button>
+        </form>
+        <div id="panel" hidden>
+            <select id="filter" aria-label="Категория"></select>
+            <div id="items"></div>
+            <button id="logout" class="btn ghost">Выйти</button>
+            <div id="bar"><button id="save" class="btn">Сохранить меню</button></div>
+        </div>
+        <p id="msg" role="status"></p>
+    </main>
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
